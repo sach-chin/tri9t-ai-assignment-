@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+
+.env
+
+storage/
+documents/
+
+.vscode/
+
+tri9t.db
