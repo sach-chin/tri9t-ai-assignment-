@@ -1,15 +1,18 @@
-from pydantic_settings import BaseSettings, SettingsConfigDict
+import os
+
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
-class Settings(BaseSettings):
-    DATABASE_URL: str = "sqlite:///./tri9t.db"
-    APP_NAME: str = "Tri9T AI Engineering Assignment"
-    DEBUG: bool = True
+class Settings:
 
-    model_config = SettingsConfigDict(
-        env_file=".env",
-        extra="ignore"
+    DATABASE_URL = os.getenv(
+        "DATABASE_URL",
+        "sqlite:///./tri9t.db"
     )
+
+    GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
 
 settings = Settings()
