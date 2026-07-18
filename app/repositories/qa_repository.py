@@ -38,6 +38,17 @@ class QARepository:
         )
 
     @staticmethod
+    def get_stale(
+        db: Session
+    ):
+
+        return (
+            db.query(QA)
+            .filter(QA.is_stale == True)
+            .all()
+        )
+
+    @staticmethod
     def mark_stale(
         db: Session,
         qa_id: int
@@ -46,5 +57,19 @@ class QARepository:
         qa = db.query(QA).get(qa_id)
 
         qa.is_stale = True
+
+        db.commit()
+
+    @staticmethod
+    def update(
+        db: Session,
+        qa: QA,
+        question: str,
+        answer: str
+    ):
+
+        qa.question = question
+        qa.answer = answer
+        qa.is_stale = False
 
         db.commit()

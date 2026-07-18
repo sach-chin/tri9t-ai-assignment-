@@ -48,6 +48,18 @@ class DocumentNodeRepository:
         )
     
     @staticmethod
+    def get_by_id(
+        db: Session,
+        node_id: int
+    ):
+
+        return (
+            db.query(DocumentNode)
+            .filter(DocumentNode.id == node_id)
+            .first()
+        )
+    
+    @staticmethod
     def get_all(
         db: Session
     ):
