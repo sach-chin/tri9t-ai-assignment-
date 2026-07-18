@@ -11,7 +11,7 @@ class DocumentNodeRepository:
         version_id: int,
         parent_node_id: int | None,
         node_type: str,
-        title: str | None,
+        title: str |None,
         content: str | None,
         level: int | None,
         node_hash: str
@@ -32,3 +32,17 @@ class DocumentNodeRepository:
         db.refresh(node)
 
         return node
+
+    @staticmethod
+    def get_by_version(
+        db: Session,
+        version_id: int
+    ):
+
+        return (
+            db.query(DocumentNode)
+            .filter(
+                DocumentNode.version_id == version_id
+            )
+            .all()
+        )

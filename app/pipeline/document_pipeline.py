@@ -1,12 +1,20 @@
 from app.parsers.pdf_parser import PDFParser
 from app.classifiers.heading_classifier import HeadingClassifier
 from app.builders.hierarchy_builder import HierarchyBuilder
+from app.processors.hierarchy_processor import HierarchyProcessor
 
 
 class DocumentPipeline:
 
-    def __init__(self, pdf_path: str):
+    def __init__(
+        self,
+        db,
+        pdf_path: str,
+        version_id: int
+    ):
+        self.db = db
         self.pdf_path = pdf_path
+        self.version_id = version_id
 
     def process(self):
 
@@ -31,5 +39,12 @@ class DocumentPipeline:
         builder = HierarchyBuilder()
 
         tree = builder.build(classified_blocks)
+
+        processor = HierarchyProcessor(self.db)
+
+        processor.save(
+            tree,
+            self.version_id
+        )
 
         return tree

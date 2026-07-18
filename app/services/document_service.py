@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from app.pipeline.document_pipeline import DocumentPipeline
 from app.repositories.document_repository import DocumentRepository
 from app.repositories.version_repository import VersionRepository
 from app.utils.file_storage import FileStorage
@@ -52,7 +53,13 @@ class DocumentService:
             pdf_path=pdf_path,
             document_hash=document_hash
         )
+        pipeline = DocumentPipeline(
+            db=self.db,
+            pdf_path=pdf_path,
+            version_id=version.id
+        )
 
+        pipeline.process()
         return {
             "document_id": document.id,
             "version_id": version.id,
