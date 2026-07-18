@@ -46,3 +46,10 @@ class DocumentNodeRepository:
             )
             .all()
         )
+    
+    @staticmethod
+    def get_all(
+        db: Session
+    ):
+
+        return db.query(DocumentNode).all()

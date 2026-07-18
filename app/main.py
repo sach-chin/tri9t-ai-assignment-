@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 
+from app.models.qa import QA
 from app.database.database import Base, engine
 from app.models.document import Document
 from app.models.version import Version
@@ -14,6 +15,7 @@ app = FastAPI(
     version="1.0.0"
 )
 app.include_router(document_router)
+
 @app.get("/")
 def root():
     return {
