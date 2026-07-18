@@ -6,6 +6,10 @@ from app.models.document import Document
 from app.models.version import Version
 from app.models.document_node import DocumentNode
 from app.api.document import router as document_router
+from app.models.selection import Selection
+from app.models.selection_node import SelectionNode
+from app.api.selection import router as selection_router
+from app.api.generation import router as generation_router
 
 Base.metadata.create_all(bind=engine)
 
@@ -15,6 +19,8 @@ app = FastAPI(
     version="1.0.0"
 )
 app.include_router(document_router)
+app.include_router(selection_router)
+app.include_router(generation_router)
 
 @app.get("/")
 def root():
